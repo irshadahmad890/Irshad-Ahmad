@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -814,114 +816,6 @@ section {
             var(--bg-main));
 }
 
-.skills-showcase {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
-    margin-top: 42px;
-}
-
-.skill-group {
-    min-width: 0;
-    padding: 25px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-medium);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.skill-group:hover {
-    transform: translateY(-5px);
-    border-color: rgba(0, 217, 255, 0.55);
-    box-shadow: var(--shadow), var(--glow);
-}
-
-.skill-group-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 58px;
-    margin-bottom: 20px;
-}
-
-.skill-group-icon {
-    display: grid;
-    place-items: center;
-    flex: 0 0 46px;
-    width: 46px;
-    height: 46px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: rgba(0, 217, 255, 0.08);
-    color: var(--accent);
-    font-size: 17px;
-    font-weight: 800;
-}
-
-.skill-group-header h3 {
-    color: var(--text-main);
-    font-size: 16px;
-    line-height: 1.35;
-    margin: 0 0 4px;
-}
-
-.skill-group-header p {
-    color: var(--text-muted);
-    font-size: 11px;
-    line-height: 1.5;
-    margin: 0;
-}
-
-.skill-pills {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 9px;
-}
-
-.skill-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 38px;
-    max-width: 100%;
-    padding: 8px 11px;
-    border: 1px solid var(--border-light);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.035);
-    color: var(--text-secondary);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.skill-pill:hover {
-    color: var(--text-main);
-    border-color: var(--accent);
-    background: rgba(0, 217, 255, 0.08);
-}
-
-.skill-pill img {
-    width: 19px;
-    height: 19px;
-    flex: 0 0 19px;
-    object-fit: contain;
-}
-
-.skill-text-icon {
-    display: inline-grid;
-    place-items: center;
-    min-width: 20px;
-    height: 19px;
-    color: var(--accent);
-    font-size: 10px;
-    font-weight: 800;
-}
-
 .projects-section {
     padding: 110px 0;
     background: var(--bg-secondary);
@@ -1041,6 +935,7 @@ section {
     margin-top: 40px;
 }
 
+/* Education timeline styles are preserved for when the education markup is enabled. */
 .education-section {
     padding: 110px 0;
     background:
@@ -1810,32 +1705,27 @@ section {
 }
 
 .service-card,
-.skill-card,
 .project-card {
     animation: cardEntrance .5s ease both;
     transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
 }
 
 .service-card:nth-child(2),
-.skill-card:nth-child(2),
 .project-card:nth-child(2) {
     animation-delay: .08s;
 }
 
 .service-card:nth-child(3),
-.skill-card:nth-child(3),
 .project-card:nth-child(3) {
     animation-delay: .16s;
 }
 
 .service-card:nth-child(4),
-.skill-card:nth-child(4),
 .project-card:nth-child(4) {
     animation-delay: .24s;
 }
 
 .service-card:hover,
-.skill-card:hover,
 .project-card:hover {
     transform: translateY(-5px);
 }
@@ -2734,61 +2624,543 @@ section {
     }
 }
 
-/* 4. Contact: Hire me on Upwork / Fiverr */
-.hire-links {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 26px;
+/* Floating navy navigation and hero refinement. The logo is intentionally not targeted here. */
+:root {
+    --bg: #050A12;
+    --surface: rgba(8, 14, 24, 0.72);
+    --cyan: #22D3EE;
+    --sky: #38BDF8;
+    --text: #FFFFFF;
+    --muted: #CBD5E1;
+    --border: rgba(56, 189, 248, 0.15);
+    --border-strong: rgba(56, 189, 248, 0.5);
 }
 
-.hire-card {
+/* Keep the existing sections on their established border token; the new token is scoped below. */
+body {
+    --border: rgba(0, 217, 255, 0.18);
+}
+
+.header,
+.hero {
+    --border: rgba(56, 189, 248, 0.15);
+}
+
+.header {
+    top: 16px;
+    height: auto;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.header > .container {
+    width: 100%;
+}
+
+.navbar {
+    width: min(1200px, calc(100% - 40px));
+    min-height: 68px;
+    height: auto;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(34, 211, 238, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.nav-menu {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 13px 15px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-medium);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    justify-content: center;
+    gap: clamp(20px, 3vw, 40px);
 }
 
-.hire-card img {
-    width: 26px;
-    height: 26px;
-    flex-shrink: 0;
+.nav-link,
+.hire-btn,
+.hero,
+.hero .btn {
+    font-family: "Inter", system-ui, sans-serif;
 }
 
-.hire-card span {
-    color: var(--text-main);
+.nav-link {
+    padding: 10px 0;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active,
+.nav-link[aria-current="page"] {
+    color: var(--cyan);
+    text-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+}
+
+.nav-link.active::after,
+.nav-link[aria-current="page"]::after {
+    bottom: -8px;
+    height: 2px;
+    border-radius: 99px;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+}
+
+.nav-actions {
+    justify-self: end;
+}
+
+.hire-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px 12px 24px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.08);
+    color: var(--text);
     font-size: 14px;
-    font-weight: 700;
-    line-height: 1.25;
+    font-weight: 500;
+    line-height: 1;
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.hire-card small {
-    display: block;
-    color: var(--text-muted);
-    font-size: 10px;
+.hire-btn svg,
+.hero .btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    flex: 0 0 auto;
+}
+
+.hire-btn:hover {
+    background: rgba(34, 211, 238, 0.16);
+    border-color: var(--cyan);
+    color: var(--text);
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.28);
+}
+
+.hero {
+    padding-top: 100px;
+    background:
+        radial-gradient(ellipse 52% 55% at 72% 42%, rgba(34, 211, 238, 0.13), transparent 72%),
+        var(--bg);
+}
+
+.hero-background {
+    top: 0;
+    opacity: 0.55;
+    background-image:
+        linear-gradient(rgba(56, 189, 248, 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.13) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: center top;
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.75) 72%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.75) 72%, transparent 100%);
+}
+
+.hero-overlay {
+    background: linear-gradient(90deg, rgba(5, 10, 18, 0.5), rgba(5, 10, 18, 0.12));
+}
+
+.hero-content {
+    min-height: calc(100vh - 100px);
+}
+
+.hero-intro {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    margin-bottom: 18px;
+    padding: 8px 18px;
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.1);
+    color: var(--text);
+    font-size: 15px;
     font-weight: 500;
 }
 
-.hire-card:hover {
-    transform: translateY(-3px);
+.hero h1 {
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
 }
 
-.hire-card.upwork:hover {
-    border-color: #14a800;
-    box-shadow: 0 10px 28px rgba(20, 168, 0, 0.16);
+.hero h1 span {
+    color: var(--sky);
+    background: linear-gradient(90deg, var(--sky), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.hire-card.fiverr:hover {
-    border-color: #1dbf73;
-    box-shadow: 0 10px 28px rgba(29, 191, 115, 0.16);
+.hero h2 {
+    margin-top: 8px;
+    font-size: clamp(32px, 3.2vw, 36px);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.hero-description {
+    max-width: 560px;
+    color: var(--muted);
+    font-size: clamp(18px, 1.5vw, 20px);
+    line-height: 1.6;
+}
+
+.hero-buttons {
+    gap: 18px;
+}
+
+.hero .btn {
+    min-width: 0;
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.hero .btn-primary {
+    background: linear-gradient(90deg, #22D3EE, #3B9EFF);
+    color: #04121F;
+    box-shadow: 0 8px 30px rgba(34, 211, 238, 0.35);
+}
+
+.hero .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px rgba(34, 211, 238, 0.52);
+}
+
+.hero .btn-outline {
+    border-color: var(--border-strong);
+    background: transparent;
+    color: var(--text);
+}
+
+.hero .btn-outline:hover {
+    transform: translateY(-2px);
+    border-color: var(--cyan);
+    background: rgba(34, 211, 238, 0.08);
+    color: var(--text);
+}
+
+@media (max-width: 800px) {
+    .header {
+        top: 12px;
+    }
+
+    .navbar {
+        width: calc(100% - 32px);
+        min-height: 60px;
+        padding: 10px 16px;
+        display: flex;
+        border-radius: 20px;
+    }
+
+    .nav-menu {
+        top: calc(100% + 10px);
+        border-color: var(--border);
+        border-radius: 18px;
+        background: rgba(8, 14, 24, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+
+    .nav-link {
+        font-size: 15px;
+    }
+
+    .hero {
+        padding-top: 88px;
+    }
+
+    .hero-content {
+        min-height: calc(100vh - 88px);
+    }
+
+    .hero-intro {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .navbar {
+        width: calc(100% - 24px);
+        padding: 10px 14px;
+    }
+
+    .hero-content {
+        width: min(var(--container), calc(100% - 40px));
+    }
+
+    .hero-buttons {
+        gap: 16px;
+    }
+
+    .hero .btn {
+        width: 100%;
+    }
+}
+
+/* Refreshed contact layout and startup terminal loader. */
+.contact-section {
+    padding: 120px 0;
+}
+
+.contact-content {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(24px, 5vw, 56px);
+}
+
+.contact-info,
+.contact-form-wrapper {
+    padding: clamp(24px, 4vw, 36px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: rgba(8, 14, 24, 0.72);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(34, 211, 238, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.contact-info {
+    padding-top: clamp(24px, 4vw, 36px);
+}
+
+.contact-info h3 {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: clamp(25px, 3vw, 32px);
+    color: var(--text);
+}
+
+.contact-info > p {
+    margin-bottom: 26px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.contact-item {
+    margin-bottom: 10px;
+    padding: 12px;
+    gap: 13px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.contact-item:hover {
+    transform: translateX(3px);
+    border-color: var(--border);
+    background: rgba(34, 211, 238, 0.05);
+}
+
+.contact-icon {
+    width: 46px;
+    height: 46px;
+    border-color: rgba(34, 211, 238, 0.24);
+    border-radius: 14px;
+    background: rgba(34, 211, 238, 0.09);
+}
+
+.contact-icon img,
+.contact-icon img.contact-email-icon {
+    width: 21px;
+    height: 21px;
+    filter: brightness(0) saturate(100%) invert(81%) sepia(59%) saturate(1649%) hue-rotate(142deg) brightness(101%) contrast(103%);
+}
+
+.contact-icon img[alt="LinkedIn"] {
+    filter: none;
+}
+
+.contact-item span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.contact-item a,
+.contact-item p {
+    color: var(--text);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+    color: var(--cyan);
+}
+
+.contact-form-wrapper {
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24), 0 0 32px rgba(34, 211, 238, 0.05);
+}
+
+.form-group input,
+.form-group textarea {
+    border-color: var(--border);
+    border-radius: 12px;
+    background: rgba(5, 10, 18, 0.54);
+    color: var(--text);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 14px;
+}
+
+.submit-button {
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cyan), #3B9EFF);
+    box-shadow: 0 8px 25px rgba(34, 211, 238, 0.22);
+}
+
+.site-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #050A12;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+body.is-loading {
+    overflow: hidden;
+}
+
+body.is-loading .site-loader {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader-window {
+    width: min(500px, 100%);
+    padding: 20px 22px 24px;
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    background: rgba(8, 14, 24, 0.95);
+    box-shadow: 0 0 48px rgba(34, 211, 238, 0.14);
+    color: var(--muted);
+    font: 500 14px/1.9 "Inter", system-ui, sans-serif;
+}
+
+.loader-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.loader-bar span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
+}
+
+.loader-window p span,
+.loader-ready {
+    color: var(--cyan);
+}
+
+.loader-ready {
+    opacity: 0;
+    animation: loader-ready 0.3s ease 0.5s forwards;
+}
+
+.loader-cursor {
+    display: inline-block;
+    animation: loader-cursor 0.8s steps(2, start) infinite;
+}
+
+@keyframes loader-cursor {
+    50% { opacity: 0; }
+}
+
+@keyframes loader-ready {
+    to { opacity: 1; }
+}
+
+@media (max-width: 800px) {
+    .contact-section {
+        padding: 90px 0;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info,
+    .contact-form-wrapper {
+        border-radius: 20px;
+    }
 }
 
 @media (max-width: 480px) {
-    .hire-links {
-        grid-template-columns: 1fr;
+    .contact-section {
+        padding: 76px 0;
     }
+
+    .contact-info,
+    .contact-form-wrapper {
+        padding: 20px;
+    }
+
+    .contact-item {
+        padding: 10px 6px;
+    }
+
+    .contact-icon {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* Keep the backend logos authentic while making the remaining skill icons clearer. */
+.skill-category-card--backend .technology-badge {
+    border-color: rgba(56, 189, 248, 0.2);
+    background: rgba(56, 189, 248, 0.045);
+}
+
+.skill-category-card--backend .technology-badge img {
+    filter: none;
+}
+
+.skill-category-card--database .technology-badge img[alt="MySQL logo"] {
+    filter: drop-shadow(0 0 7px rgba(0, 117, 143, 0.58));
+}
+
+.skill-category-card--tools .technology-badge img[alt="Git logo"] {
+    filter: drop-shadow(0 0 7px rgba(240, 80, 50, 0.58));
+}
+
+.skill-category-card--tools .technology-badge img[alt="Postman logo"] {
+    filter: drop-shadow(0 0 7px rgba(255, 108, 55, 0.6));
+}
+
+.skill-category-card--tools .technology-badge img[alt="GitHub logo"] {
+    filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.62));
+}
+
+.skill-category-card--api .technology-badge img,
+.skill-category-card--database .technology-badge img[alt="SQL database symbol"] {
+    filter: brightness(0) saturate(100%) invert(81%) sepia(59%) saturate(1649%) hue-rotate(142deg) brightness(101%) contrast(103%) drop-shadow(0 0 6px rgba(34, 211, 238, 0.38));
 }

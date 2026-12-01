@@ -44,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
             header.classList.remove("scrolled");
         }
     });
+    // Includes the education section automatically whenever its preserved markup is enabled.
     const sections = document.querySelectorAll("section[id]");
     const sectionObserver = new IntersectionObserver(
         (entries) => {
@@ -73,8 +74,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ".section-title, " +
         ".about-content, " +
         ".service-card, " +
-        ".skill-group, " +
-        ".skill-card, " +
         ".project-card, " +
         ".timeline-item, " +
         ".contact-centered, " +
@@ -101,8 +100,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     const cardGroups = [
         ".service-card",
-        ".skill-group",
-        ".skill-card",
         ".project-card",
         ".timeline-item"
     ];
@@ -182,17 +179,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 "perspective(900px) rotateX(0) rotateY(0)";
         });
     });
-    const skillCards = document.querySelectorAll(
-        ".skill-card"
-    );
-    skillCards.forEach(card => {
-        card.addEventListener("mouseenter", () => {
-            card.classList.add("skill-hover");
-        });
-        card.addEventListener("mouseleave", () => {
-            card.classList.remove("skill-hover");
-        });
-    });
     const contactForm =
         document.querySelector(".contact-form");
     const formMessage =
@@ -268,4 +254,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
     document.body.classList.add("page-loaded");
+
+    const siteLoader = document.querySelector(".site-loader");
+    const dismissLoader = () => {
+        window.setTimeout(() => {
+            document.body.classList.remove("is-loading");
+            siteLoader?.setAttribute("aria-hidden", "true");
+        }, 750);
+    };
+
+    if (document.readyState === "complete") {
+        dismissLoader();
+    } else {
+        window.addEventListener("load", dismissLoader, { once: true });
+    }
 });

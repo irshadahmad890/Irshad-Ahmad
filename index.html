@@ -43,7 +43,7 @@
                     <a href="#contact" class="nav-link">Contact</a>
                 </nav>
                 <div class="nav-actions">
-                    <a href="#contact" class="hire-btn">Hire Me
+                    <a href="#contact" class="hire-btn">Let's Connect
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path d="M22 2 11 13" />
                             <path d="m22 2-7 20-4-9-9-4Z" />
@@ -650,6 +650,9 @@
 
                     <div class="contact-form-wrapper">
                         <form class="contact-form" id="contactForm">
+                            <input type="hidden" name="access_key" value="e3a804db-e36b-4e8f-bd67-358fde388dea">
+                            <input type="hidden" name="from_name" value="Portfolio Website">
+                            <input type="checkbox" name="botcheck" style="display:none">
                             <div class="form-group">
                                 <label for="name">Your Name</label>
                                 <input type="text" id="name" name="name" placeholder="Enter your name" required>
@@ -668,7 +671,7 @@
                                     placeholder="Tell me about your project..." required></textarea>
                             </div>
                             <button type="submit" class="submit-button">Send Message →</button>
-                            <p class="form-message" id="formMessage"></p>
+                            <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
                         </form>
                     </div>
                 </div>

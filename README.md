@@ -1,32 +1,31 @@
 # Irshad Ahmad — Backend Developer Portfolio
 
-![Portfolio Preview](assets\Desktop.png)
+![Portfolio Preview](assets/Desktop.png)
 
 > Personal portfolio website showcasing my journey, backend development skills, projects, and technical experience.
 
-**Live Portfolio:** [irshadwev.github.io/Irshad_Porfolio](https://irshadwev.github.io/Irshad_Porfolio/)
+**Live Portfolio:** [irshadwev.github.io/Irshad_Porfolio](https://irshadahmad890.github.io/Irshad-Ahmad/)
 
 ---
 ## 📸 Portfolio Preview
 
 ### Desktop
 
-![Portfolio Website](assets\Desktop2.png)
-
+![Portfolio Website](assets/Desktop2.png)
 ---
 
 ## 🌍 Live Website
 
 Visit my portfolio:
 
-**[View Portfolio →](https://irshadwev.github.io/Irshad_Porfolio/)**
+**[View Portfolio →](https://irshadahmad890.github.io/Irshad-Ahmad/)**
 
 ---
 
 ## 📬 Connect With Me
 
-* **GitHub:** [github.com/Irshadwev](https://github.com/Irshadwev)
-* **LinkedIn:** [LinkedIn Profile](https://www.linkedin.com/in/irshad-ahmed-developer/)
+* **GitHub:** [github.com/Irshad890](https://github.com/Irshad890)
+* **LinkedIn:** [LinkedIn Profile](https://www.linkedin.com/in/irshad-ahmad-dev/)
 * **Fiverr:** [Fiverr Profile](https://www.fiverr.com/irshadwebdev)
 
 ---

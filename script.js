@@ -152,10 +152,19 @@ document.addEventListener("DOMContentLoaded", () => {
             behavior: "smooth"
         });
     });
-    const projectCards = document.querySelectorAll(
-        ".project-card"
+    const interactiveCards = document.querySelectorAll(
+        ".project-card, .service-card, .skill-category-card, " +
+        ".contact-info, .contact-form-wrapper"
     );
-    projectCards.forEach(card => {
+    const supportsPointerEffects = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches && !window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+    interactiveCards.forEach(card => {
+        card.classList.add("interactive-card");
+        if (!supportsPointerEffects) return;
+
         card.addEventListener("mousemove", event => {
             const rect = card.getBoundingClientRect();
             const x =
@@ -165,9 +174,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
             const rotateX =
-                ((y - centerY) / centerY) * -2;
+                ((y - centerY) / centerY) * -1.5;
             const rotateY =
-                ((x - centerX) / centerX) * 2;
+                ((x - centerX) / centerX) * 1.5;
+            card.style.setProperty("--pointer-x", `${x}px`);
+            card.style.setProperty("--pointer-y", `${y}px`);
+            card.classList.add("is-pointer-active");
             card.style.transform =
                 `perspective(900px)
                  rotateX(${rotateX}deg)
@@ -177,13 +189,14 @@ document.addEventListener("DOMContentLoaded", () => {
         card.addEventListener("mouseleave", () => {
             card.style.transform =
                 "perspective(900px) rotateX(0) rotateY(0)";
+            card.classList.remove("is-pointer-active");
         });
     });
     const contactForm =
         document.querySelector(".contact-form");
     const formMessage =
         document.querySelector(".form-message");
-    contactForm?.addEventListener("submit", event => {
+    contactForm?.addEventListener("submit", async event => {
         event.preventDefault();
         const name =
             contactForm.querySelector("[name='name']");
@@ -225,11 +238,48 @@ document.addEventListener("DOMContentLoaded", () => {
             message?.focus();
             return;
         }
-        showFormMessage(
-            "Thanks! Your message is ready to be sent.",
-            "success"
-        );
-        contactForm.reset();
+        const submitButton =
+            contactForm.querySelector(".submit-button");
+        const originalButtonText = submitButton?.textContent;
+
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+        }
+
+        try {
+            const response = await fetch(
+                "https://api.web3forms.com/submit",
+                {
+                    method: "POST",
+                    body: new FormData(contactForm),
+                    headers: {
+                        Accept: "application/json"
+                    }
+                }
+            );
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error("Web3Forms submission failed.");
+            }
+
+            showFormMessage(
+                "Thank you! Your message was sent.",
+                "success"
+            );
+            contactForm.reset();
+        } catch (error) {
+            showFormMessage(
+                "Something went wrong. Please email me directly.",
+                "error"
+            );
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
+        }
     });
     function showFormMessage(text, type) {
         if (!formMessage) return;
